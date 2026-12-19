@@ -1,122 +1,167 @@
-[
-  {
-    "id": "maths-5e-relatifs",
-    "niveau": "5e",
-    "matiere": "maths",
-    "titre": "Les nombres relatifs",
-    "resume": "Addition, soustraction et repérage sur une droite graduée.",
-    "fichier": "",
-    "quiz": [
-      {
-        "question": "Combien font (-5) + (+8) ?",
-        "options": ["-13", "+3", "-3"],
-        "answer": 1,
-        "explication": "On garde le signe du plus grand nombre en distance à zéro (+8) et on fait 8 - 5 = 3."
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collège &amp; Lycée • Plateforme Interactive</title>
+  <style>
+    :root { --vert: #1b6b3a; --vert-clair: #e8f5ec; --fond: #f6f8f7; --bord: #d5dfd9; --texte: #16221b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--fond); color: var(--texte); }
+    header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: #fff; border-bottom: 1px solid var(--bord); padding: 14px 24px; }
+    .marque { font-weight: 700; font-size: 1.15rem; color: var(--vert); }
+    .controles { display: flex; gap: 10px; align-items: center; }
+    select, button { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--bord); background: #fff; color: var(--texte); cursor: pointer; font-size: 0.95rem; }
+    button.primaire { background: var(--vert); color: #fff; border-color: var(--vert); font-weight: 600; }
+    main { max-width: 1080px; margin: 24px auto; padding: 0 20px 48px; }
+    .grille-haut { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-bottom: 20px; }
+    .carte { background: #fff; border: 1px solid var(--bord); border-radius: 14px; padding: 20px; }
+    .carte-verte { background: var(--vert); color: #fff; border-color: var(--vert); }
+    .matieres { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .matiere-btn { text-align: left; padding: 16px; border-radius: 12px; border: 1px solid var(--bord); background: #fff; }
+    .matiere-btn.actif { border-color: var(--vert); background: var(--vert-clair); }
+    .cours-liste { display: grid; gap: 16px; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.8rem; background: var(--vert-clair); color: var(--vert); font-weight: 600; }
+    .quiz-box { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--bord); }
+    .option { display: block; margin: 6px 0; }
+    .feedback { margin-top: 8px; font-size: 0.92rem; font-weight: 600; }
+    @media (max-width: 760px) { .grille-haut { grid-template-columns: 1fr; } }
+    @media print { .controles, .matieres, button { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="marque">Collège &amp; Lycée • Plateforme Interactive</div>
+      <small>6e à Terminale • SVT, HG, Maths, PC, Techno, FR</small>
+    </div>
+    <div class="controles">
+      <select id="select-niveau" aria-label="Choisir le niveau">
+        <option value="5e" selected>5e</option>
+        <option value="3e">3e</option>
+      </select>
+      <button onclick="window.print()">Imprimer</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="grille-haut">
+      <div class="carte">
+        <span class="badge" id="badge-niveau">Parcours • 5e</span>
+        <h1 id="titre-feuille" style="margin:10px 0 6px;">Feuille de route — 5e</h1>
+        <p style="margin:0;color:#475569;">Filtrez par matière, ouvrez les fiches PDF et entraînez-vous avec les QCM autocorrectifs.</p>
+      </div>
+      <div class="carte carte-verte">
+        <div style="font-size:0.8rem;opacity:0.85;">COURS DISPONIBLES</div>
+        <div id="compteur-cours" style="font-size:2.4rem;font-weight:700;margin:4px 0;">0</div>
+        <div id="sous-compteur">Données : cours.json</div>
+      </div>
+    </section>
+
+    <section class="matieres" id="liste-matieres"></section>
+    <section class="cours-liste" id="liste-cours"></section>
+  </main>
+
+  <script>
+    const MATIERES = [
+      { id: "toutes", nom: "Toutes les matières", desc: "Afficher tous les cours du niveau." },
+      { id: "svt", nom: "SVT", desc: "Observer, modéliser le vivant et comprendre la santé." },
+      { id: "maths", nom: "Mathématiques", desc: "Raisonner, calculer et résoudre des problèmes." }
+    ];
+
+    let coursData = [];
+    let matiereActive = "toutes";
+
+    const selectNiveau = document.getElementById("select-niveau");
+    const listeMatieres = document.getElementById("liste-matieres");
+    const listeCours = document.getElementById("liste-cours");
+
+    async function chargerCours() {
+      try {
+        const res = await fetch("cours.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        coursData = await res.json();
+        rendre();
+      } catch (err) {
+        listeCours.innerHTML = `<div class="carte">Impossible de charger <code>cours.json</code> (${err.message}).</div>`;
       }
-    ]
-  },
-  {
-    "id": "svt-3e-genetique",
-    "niveau": "3e",
-    "matiere": "svt",
-    "titre": "ADN et information génétique",
-    "resume": "Structure de l’ADN, chromosomes et transmission des caractères.",
-    "fichier": "",
-    "quiz": [
-      {
-        "question": "Où se trouve principalement l’ADN dans une cellule humaine ?",
-        "options": ["Dans le noyau", "Dans la membrane", "À l’extérieur de la cellule"],
-        "answer": 0,
-        "explication": "Chez les eucaryotes, l’ADN est contenu dans le noyau sous forme de chromosomes."
+    }
+
+    function rendre() {
+      const niveau = selectNiveau.value;
+      const coursNiveau = coursData.filter(c => c.niveau === niveau);
+      const filtres = matiereActive === "toutes"
+        ? coursNiveau
+        : coursNiveau.filter(c => c.matiere === matiereActive);
+
+      document.getElementById("badge-niveau").textContent = `Parcours • ${niveau}`;
+      document.getElementById("titre-feuille").textContent = `Feuille de route — ${niveau}`;
+      document.getElementById("compteur-cours").textContent = String(filtres.length);
+      document.getElementById("sous-compteur").textContent = `Pour la classe de ${niveau} • Données : cours.json`;
+
+      listeMatieres.innerHTML = MATIERES.map(m => {
+        const nb = m.id === "toutes"
+          ? coursNiveau.length
+          : coursNiveau.filter(c => c.matiere === m.id).length;
+        return `
+          <button class="matiere-btn ${matiereActive === m.id ? "actif" : ""}" onclick="choisirMatiere('${m.id}')">
+            <div style="display:flex;justify-content:space-between;font-weight:700;">
+              <span>${m.nom}</span><span>${nb} cours</span>
+            </div>
+            <p style="margin:6px 0 0;font-size:0.9rem;color:#475569;">${m.desc}</p>
+          </button>
+        `;
+      }).join("");
+
+      if (!filtres.length) {
+        listeCours.innerHTML = `<div class="carte">Aucun cours disponible pour ce filtre.</div>`;
+        return;
       }
-    ]
-  },
-  {
-    "id": "svt-5e-u5-nutrition-digestion",
-    "niveau": "5e",
-    "matiere": "svt",
-    "titre": "Unité 5 — Besoins alimentaires, équilibre et digestion",
-    "resume": "Apports et besoins en kJ, carences, tube digestif, Réaumur, amylase à 37 °C, broyage et passage des nutriments dans l’intestin grêle (Devoir 6 Q1 à Q15).",
-    "fichier": "fichiers/svt-5e/SVT51-U05-cours-refait.pdf",
-    "quiz": [
-      {
-        "question": "Quels facteurs font varier les besoins énergétiques quotidiens ?",
-        "options": [
-          "L’origine géographique et la personnalité",
-          "Le sexe, l’âge et l’activité physique",
-          "Uniquement le groupe sanguin"
-        ],
-        "answer": 1,
-        "explication": "Les besoins varient selon le sexe, l’âge et l’activité physique (pas l’origine géographique ni la personnalité)."
-      },
-      {
-        "question": "Où passent les nutriments (comme le glucose) dans le sang ?",
-        "options": [
-          "Au niveau de l’estomac",
-          "Au niveau de l’œsophage",
-          "Au niveau de l’intestin grêle"
-        ],
-        "answer": 2,
-        "explication": "La paroi de l’intestin grêle est fine, vascularisée et repliée en villosités : le sang qui en sort est plus riche en glucose."
-      },
-      {
-        "question": "Quels organes aident la digestion en sécrétant des liquides (sucs/bile) au Devoir 6 (Q14) ?",
-        "options": [
-          "Glandes salivaires, pancréas et foie",
-          "Cœur et poumons",
-          "Reins et rate"
-        ],
-        "answer": 0,
-        "explication": "Le corrigé du Devoir 6 attend les glandes salivaires, le pancréas et le foie (qui produit la bile pour les graisses)."
-      }
-    ]
-  },
-  {
-    "id": "svt-5e-u6-dynamique-terre",
-    "niveau": "5e",
-    "matiere": "svt",
-    "titre": "Unité 6 — Dynamique de la Terre et système solaire",
-    "resume": "8 planètes autour du Soleil, planètes telluriques et gazeuses, atmosphère, rotation (24 h) et révolution (1 an) (Devoir 6 Q16 à Q20).",
-    "fichier": "fichiers/svt-5e/SVT51-U06-cours-refait.pdf",
-    "quiz": [
-      {
-        "question": "Quelle différence entre rotation et révolution de la Terre ?",
-        "options": [
-          "Rotation = 1 an autour du Soleil ; révolution = 24 h sur elle-même",
-          "Rotation = 24 h sur elle-même ; révolution = 1 an autour du Soleil",
-          "Ce sont deux mots pour le tour de la Lune"
-        ],
-        "answer": 1,
-        "explication": "La rotation sur l’axe des pôles dure 24 h (jour/nuit) ; la révolution autour du Soleil dure 1 an (saisons avec l’inclinaison)."
-      },
-      {
-        "question": "Comment sont classées les 8 planètes du système solaire ?",
-        "options": [
-          "4 telluriques (rocheuses) et 4 gazeuses",
-          "4 liquides et 4 mixtes",
-          "6 rocheuses et 2 gazeuses"
-        ],
-        "answer": 0,
-        "explication": "Mercure, Vénus, la Terre et Mars sont telluriques (proches, petites, denses) ; Jupiter, Saturne, Uranus et Neptune sont gazeuses (géantes)."
-      }
-    ]
-  },
-  {
-    "id": "svt-5e-u5-u6-fiche-memo",
-    "niveau": "5e",
-    "matiere": "svt",
-    "titre": "Fiche-mémo & Planning 4 semaines (Unités 5 et 6)",
-    "resume": "Synthèse des notions Q1 à Q20, repères de méthode et calendrier des 12 cours avant le Devoir 6.",
-    "fichier": "fichiers/svt-5e/SVT51-U05-U06-fiche-memo.pdf",
-    "quiz": []
-  },
-  {
-    "id": "svt-5e-u5-u6-revisions-hebdo",
-    "niveau": "5e",
-    "matiere": "svt",
-    "titre": "Révisions hebdomadaires, Devoir blanc & Corrigé",
-    "resume": "Textes à trous, exercices ciblés (dont le complément broyage), QCM blanc de 20 questions et corrigé complet.",
-    "fichier": "fichiers/svt-5e/SVT51-U05-U06-revisions-hebdo.pdf",
-    "quiz": []
-  }
-]
+
+      listeCours.innerHTML = filtres.map(c => {
+        const lienPdf = c.fichier
+          ? `<p><a href="${encodeURI(c.fichier)}" target="_blank" rel="noopener">📄 Ouvrir la fiche PDF</a></p>`
+          : "";
+        const quizHtml = (c.quiz || []).map((q, qi) => `
+          <div class="quiz-box">
+            <strong>Q${qi + 1}. ${q.question}</strong>
+            ${q.options.map((opt, oi) => `
+              <label class="option">
+                <input type="radio" name="${c.id}-q${qi}" onchange="verifier('${c.id}', ${qi}, ${oi}, ${q.answer}, this)" />
+                ${opt}
+              </label>
+            `).join("")}
+            <div class="feedback" id="fb-${c.id}-${qi}" data-explication="${encodeURIComponent(q.explication || "")}"></div>
+          </div>
+        `).join("");
+
+        return `
+          <article class="carte">
+            <span class="badge">${c.matiere.toUpperCase()} • ${c.niveau}</span>
+            <h2 style="margin:8px 0 6px;">${c.titre}</h2>
+            <p style="margin:0 0 8px;">${c.resume || ""}</p>
+            ${lienPdf}
+            ${quizHtml}
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.choisirMatiere = (id) => { matiereActive = id; rendre(); };
+
+    window.verifier = (coursId, qi, choisi, bonne, input) => {
+      const fb = document.getElementById(`fb-${coursId}-${qi}`);
+      const explication = decodeURIComponent(fb.dataset.explication || "");
+      const ok = choisi === bonne;
+      fb.style.color = ok ? "#1b6b3a" : "#b91c1c";
+      fb.textContent = ok
+        ? `Bonne réponse. ${explication}`
+        : `Pas tout à fait. ${explication}`;
+      input.closest(".quiz-box").querySelectorAll("input").forEach(el => { el.disabled = el !== input; });
+    };
+
+    selectNiveau.addEventListener("change", () => { matiereActive = "toutes"; rendre(); });
+    chargerCours();
+  </script>
+</body>
+</html>
