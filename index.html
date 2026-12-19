@@ -64,155 +64,15 @@
 
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
     <section id="accueil-container" class="space-y-4"></section>
-
-    <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm print-card">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <h2 class="text-base font-bold text-forest-900">Auto-évaluation rapide</h2>
-        <span id="score-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-forest-100 text-forest-800">
-          0 / 3 validés
-        </span>
-      </div>
-      <div id="quiz-container" class="space-y-3"></div>
-    </section>
+    <section id="cours-container" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm print-card space-y-4"></section>
   </main>
 
   <footer class="bg-white border-t border-slate-200 py-5 px-4 text-center text-xs text-slate-500 no-print">
-    Collège &amp; Lycée • Plateforme Interactive • Sauvegarde locale automatique (<code>localStorage</code>) • Mode impression optimisé.
+    Collège &amp; Lycée • Plateforme Interactive • Contenus chargés depuis <code>cours.json</code> • Sauvegarde locale (<code>localStorage</code>).
   </footer>
 
   <script>
-    const STORAGE_KEY = 'plateforme_college_lycee_v1';
+    const STORAGE_KEY = 'plateforme_college_lycee_v2';
     const MATIERES = [
       { id: 'svt', nom: 'SVT', icon: '🧬', badge: 'bg-emerald-100 text-emerald-800', border: 'border-emerald-200', objectif: 'Observer, modéliser le vivant et comprendre la santé.' },
-      { id: 'maths', nom: 'Mathématiques', icon: '📐', badge: 'bg-blue-100 text-blue-800', border: 'border-blue-200', objectif: 'Raisonner, calculer et résoudre des problèmes.' },
-      { id: 'pc', nom: 'Physique-Chimie', icon: '⚗️', badge: 'bg-amber-100 text-amber-800', border: 'border-amber-200', objectif: 'Analyser la matière, l’énergie et les mouvements.' },
-      { id: 'hg', nom: 'Histoire-Géographie', icon: '🗺️', badge: 'bg-orange-100 text-orange-800', border: 'border-orange-200', objectif: 'Situer dans le temps et l’espace les sociétés.' },
-      { id: 'techno', nom: 'Technologie', icon: '⚙️', badge: 'bg-slate-200 text-slate-800', border: 'border-slate-300', objectif: 'Concevoir et tester des objets et systèmes.' },
-      { id: 'fr', nom: 'Français', icon: '✍️', badge: 'bg-purple-100 text-purple-800', border: 'border-purple-200', objectif: 'Lire, analyser et rédiger avec précision.' }
-    ];
-
-    const QUESTIONS = [
-      { id: 'q1', q: 'Quel est le rôle principal d’une fiche de révision active ?', options: ['Relire passivement', 'Tester sa mémoire et expliquer', 'Copier le manuel'], answer: 1 },
-      { id: 'q2', q: 'Quelle méthode aide le mieux à ancrer une formule en maths ou PC ?', options: ['La pratiquer sur 3 exercices variés', 'La réciter une seule fois', 'Ignorer les unités'], answer: 0 },
-      { id: 'q3', q: 'Que vérifier avant de rendre une copie en Français ou HG ?', options: ['Uniquement la longueur', 'La réponse à la consigne, le plan et l’orthographe', 'La couleur du stylo'], answer: 1 }
-    ];
-
-    const state = loadState();
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return { niveau: '4e', checked: {} };
-        const parsed = JSON.parse(raw);
-        return { niveau: parsed.niveau || '4e', checked: parsed.checked || {} };
-      } catch {
-        return { niveau: '4e', checked: {} };
-      }
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch {}
-    }
-
-    function renderAccueil() {
-      const container = document.getElementById('accueil-container');
-      const cards = MATIERES.map((m) => `
-        <article class="bg-white rounded-2xl p-5 border ${m.border} shadow-sm flex flex-col justify-between gap-3 print-card">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold ${m.badge}">
-                ${m.icon} ${m.nom}
-              </span>
-              <span class="text-xs font-medium text-slate-400">${state.niveau}</span>
-            </div>
-            <p class="text-sm text-slate-600">${m.objectif}</p>
-          </div>
-          <div class="text-xs text-forest-800 font-medium">Parcours prêt • Niveau ${state.niveau}</div>
-        </article>
-      `).join('');
-
-      container.innerHTML = `
-        <div class="grid md:grid-cols-3 gap-4">
-          <div class="md:col-span-2 bg-white rounded-3xl p-6 border border-forest-100 shadow-sm space-y-3 print-card">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-forest-100 text-forest-800">
-                🧭 Parcours recommandé • ${state.niveau}
-              </span>
-              <span class="text-xs font-semibold text-slate-400">Collège &amp; Lycée • Plateforme Interactive</span>
-            </div>
-            <h2 class="text-2xl font-bold text-forest-900">Feuille de route — ${state.niveau}</h2>
-            <p class="text-sm text-slate-600">
-              Sélectionnez votre niveau en haut à droite, puis validez les 3 questions d’auto-évaluation ci-dessous.
-            </p>
-          </div>
-          <aside class="bg-forest-900 text-white rounded-3xl p-6 flex flex-col justify-between print-card">
-            <div>
-              <p class="text-xs uppercase tracking-wider text-forest-100">Progression</p>
-              <p class="text-3xl font-bold mt-1">${Object.values(state.checked).filter(Boolean).length} / ${QUESTIONS.length}</p>
-              <p class="text-sm text-forest-100 mt-2">Quiz validés sur ce navigateur.</p>
-            </div>
-            <p class="text-xs text-forest-100/80 mt-4">Classe active : ${state.niveau}</p>
-          </aside>
-        </div>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">${cards}</div>
-      `;
-    }
-
-    function renderQuiz() {
-      const container = document.getElementById('quiz-container');
-      let validCount = 0;
-
-      container.innerHTML = QUESTIONS.map((item, idx) => {
-        const chosen = state.checked[item.id];
-        const isCorrect = chosen === item.answer;
-        if (isCorrect) validCount += 1;
-
-        const optionsHtml = item.options.map((opt, optIdx) => {
-          const selected = chosen === optIdx;
-          const style = selected
-            ? (optIdx === item.answer ? 'bg-forest-100 border-forest-700 text-forest-900 font-semibold' : 'bg-rose-50 border-rose-400 text-rose-800')
-            : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100';
-          return `
-            <button type="button" data-qid="${item.id}" data-opt="${optIdx}"
-              class="quiz-opt text-left text-sm px-3 py-2 rounded-xl border transition ${style}">
-              ${opt}
-            </button>
-          `;
-        }).join('');
-
-        return `
-          <div class="p-4 rounded-xl border border-slate-200 space-y-2">
-            <p class="text-sm font-semibold text-slate-800">${idx + 1}. ${item.q}</p>
-            <div class="grid sm:grid-cols-3 gap-2">${optionsHtml}</div>
-          </div>
-        `;
-      }).join('');
-
-      document.getElementById('score-badge').textContent = `${validCount} / ${QUESTIONS.length} validés`;
-    }
-
-    document.getElementById('niveau-select').value = state.niveau;
-    document.getElementById('niveau-select').addEventListener('change', (e) => {
-      state.niveau = e.target.value;
-      saveState();
-      renderAccueil();
-    });
-
-    document.getElementById('quiz-container').addEventListener('click', (e) => {
-      const btn = e.target.closest('.quiz-opt');
-      if (!btn) return;
-      state.checked[btn.dataset.qid] = Number(btn.dataset.opt);
-      saveState();
-      renderAccueil();
-      renderQuiz();
-    });
-
-    document.getElementById('btn-print').addEventListener('click', () => window.print());
-
-    renderAccueil();
-    renderQuiz();
-  </script>
-</body>
-</html>
+      { id: 'maths', nom: 'Mathématiques', icon: '📐', badge: 'bg-blue-100 text-blue-800', border: 'border-blue-200', objectif
