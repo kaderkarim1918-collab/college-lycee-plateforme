@@ -1,0 +1,34 @@
+[
+  {
+    "id": "maths-5e-relatifs",
+    "niveau": "5e",
+    "matiere": "maths",
+    "titre": "Les nombres relatifs",
+    "resume": "Addition, soustraction et repérage sur une droite graduée.",
+    "fichier": "",
+    "quiz": [
+      {
+        "question": "Combien font (-5) + (+8) ?",
+        "options": ["-13", "+3", "-3"],
+        "answer": 1,
+        "explication": "On garde le signe du plus grand nombre en distance à zéro (+8) et on fait 8 - 5 = 3."
+      }
+    ]
+  },
+  {
+    "id": "svt-3e-genetique",
+    "niveau": "3e",
+    "matiere": "svt",
+    "titre": "ADN et information génétique",
+    "resume": "Structure de l’ADN, chromosomes et transmission des caractères.",
+    "fichier": "",
+    "quiz": [
+      {
+        "question": "Où se trouve principalement l’ADN dans une cellule humaine ?",
+        "options": ["Dans le noyau", "Dans la membrane", "À l’extérieur de la cellule"],
+        "answer": 0,
+        "explication": "Chez les eucaryotes, l’ADN est contenu dans le noyau sous forme de chromosomes."
+      }
+    ]
+  }
+]
