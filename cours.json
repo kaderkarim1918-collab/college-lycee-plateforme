@@ -37,7 +37,7 @@
     "matiere": "svt",
     "titre": "Unité 5 — Besoins alimentaires, équilibre et digestion",
     "resume": "Apports et besoins en kJ, carences, tube digestif, Réaumur, amylase à 37 °C, broyage et passage des nutriments dans l’intestin grêle (Devoir 6 Q1 à Q15).",
-    "fichier": "fichiers/svt-5e/SVT51-U05-cours-refait.pdf",
+    "fichier": "SVT51-U05-cours-refait.pdf",
     "quiz": [
       {
         "question": "Quels facteurs font varier les besoins énergétiques quotidiens ?",
@@ -77,7 +77,7 @@
     "matiere": "svt",
     "titre": "Unité 6 — Dynamique de la Terre et système solaire",
     "resume": "8 planètes autour du Soleil, planètes telluriques et gazeuses, atmosphère, rotation (24 h) et révolution (1 an) (Devoir 6 Q16 à Q20).",
-    "fichier": "fichiers/svt-5e/SVT51-U06-cours-refait.pdf",
+    "fichier": "SVT51-U06-cours-refait.pdf",
     "quiz": [
       {
         "question": "Quelle différence entre rotation et révolution de la Terre ?",
@@ -105,9 +105,18 @@
     "id": "svt-5e-u5-u6-fiche-memo",
     "niveau": "5e",
     "matiere": "svt",
-    "titre": "Fiche-mémo & Planning 4 semaines (Unités 5 et 6)",
-    "resume": "Synthèse des notions Q1 à Q20, repères de méthode et calendrier des 12 cours avant le Devoir 6.",
-    "fichier": "fichiers/svt-5e/SVT51-U05-U06-fiche-memo.pdf",
+    "titre": "Fiche-mémo (Unités 5 et 6)",
+    "resume": "Synthèse des notions Q1 à Q20, repères de méthode et pièges à éviter avant le Devoir 6.",
+    "fichier": "SVT51-U05-U06-fiche-memo.pdf",
+    "quiz": []
+  },
+  {
+    "id": "svt-5e-u5-u6-planning",
+    "niveau": "5e",
+    "matiere": "svt",
+    "titre": "Planning 4 semaines (12 cours)",
+    "resume": "Calendrier détaillé des cours, méthodes et liens vers les questions du Devoir 6.",
+    "fichier": "SVT51-U05-U06-planning-4-semaines.pdf",
     "quiz": []
   },
   {
@@ -116,7 +125,7 @@
     "matiere": "svt",
     "titre": "Révisions hebdomadaires, Devoir blanc & Corrigé",
     "resume": "Textes à trous, exercices ciblés (dont le complément broyage), QCM blanc de 20 questions et corrigé complet.",
-    "fichier": "fichiers/svt-5e/SVT51-U05-U06-revisions-hebdo.pdf",
+    "fichier": "SVT51-U05-U06-revisions-hebdo.pdf",
     "quiz": []
   }
 ]
